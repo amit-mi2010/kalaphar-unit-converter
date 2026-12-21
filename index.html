@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f5eb">
+  <title>Unit Converter - Kalaphar</title>
+  <meta name="description" content="Convert units instantly with a lightweight and offline-ready converter.">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/converter.css">
+  <script defer src="assets/js/units.js"></script>
+  <script defer src="assets/js/converter.js"></script>
+</head>
+<body>
+  <!-- Shared header: reuse in all new pages. -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="brand" aria-label="UnitFlow home">
+        <span class="brand-icon" aria-hidden="true"><span>⇄</span></span>
+        <span>Kala<span class="brand-accent">phar</span><small><b>Universal Unit Converter</b></small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link current" href="index.html" aria-current="page">Converter</a>
+        <a class="nav-link" href="guide.html">User guide</a>
+      </nav>
+      <span class="offline"><span></span> Works offline</span>
+    </div>
+  </header>
+  <main class="shell page">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Universal <span>Unit Converter</span></h1>
+        <p>Convert any measurement in seconds. Select a category, choose your units and enter a value.</p>
+      </div>
+      <div class="hero-stats" aria-label="Supported measurements">
+        <div class="stat"><strong id="total">20 </strong><span>Categories</span></div>
+        <div class="stat"><strong id="unitCount">176</strong><span>Units</span></div>
+      </div>
+    </section>
+
+    <section class="panel category-panel" aria-label="Select measurement category">
+      <div class="category-head">
+        <div>
+          <h2>Select a component</h2>
+          <p class="sub">Choose a common category below or select any supported component.</p>
+        </div>
+        <div class="all-categories">
+          <label for="mobileCat" class="sr-only">All components</label>
+          <select class="select" id="mobileCat" aria-label="All components"></select>
+        </div>
+      </div>
+      <nav id="categories" class="category-grid" aria-label="Popular measurement categories"></nav>
+    </section>
+
+    <div class="workspace">
+      <section class="panel calculator" aria-label="Unit conversion calculator">
+        <div class="card-title">
+          <span class="cat-big" id="bigIcon" aria-hidden="true"></span>
+          <div><h2 id="catName">Area Converter</h2><p class="sub" id="catDesc"></p></div>
+        </div>
+        <div class="two">
+          <div><label for="from" class="label">From unit</label><select class="select" id="from"></select></div>
+          <button class="swap" id="swap" title="Swap units" aria-label="Swap units">⇄</button>
+          <div><label for="to" class="label">To unit</label><select class="select" id="to"></select></div>
+        </div>
+        <div id="customArea" class="custom-area hide">
+          <label for="bighaSize">Local bigha size (m²)</label>
+          <input id="bighaSize" type="number" value="2500" min="0.000001" step="any">
+          <span class="hint">Example only. Enter the official local size.</span>
+        </div>
+        <div class="rate">
+          <div><span class="label">Conversion rate</span><strong id="rate"></strong></div>
+          <div class="reverse"><span class="label">Reverse rate</span><strong id="rev"></strong></div>
+        </div>
+        <div class="calc">
+          <div class="calc-source"><label class="label" for="amount">Enter quantity</label>
+            <div class="number-wrap"><input type="number" step="any" id="amount" value="1" placeholder="0"><span class="unit" id="fromLabel"></span></div>
+          </div>
+          <div class="eq" aria-hidden="true">=</div>
+          <div class="calc-target"><div class="label">Converted result</div>
+            <div class="number-wrap result-wrap" aria-live="polite"><output class="result" id="result"></output><span class="unit" id="toLabel"></span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="formula" id="formula"></span>
+          <div class="actions-right"><button class="button secondary" id="reset">Reset</button><button class="button primary" id="copy">Copy result</button></div>
+        </div>
+        <p class="note" id="note"></p>
+      </section>
+      <section class="panel reference" aria-label="Quick conversion reference">
+        <div class="reference-head">
+          <div><h2>Quick reference</h2><p class="sub" id="refSub"></p></div>
+          <span class="count" id="refCount"></span>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Unit</th><th>Equivalent</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-inner">
+  <span>KALAPHAR</span>
+  <span>Calculations stay on your device.</span>
+  <a href="guide.html">User guide</a></div></footer>
+</body>
+</html>
